@@ -8,6 +8,10 @@ Open [ecu-studio.anir0y.in](https://ecu-studio.anir0y.in) in a current desktop b
 
 The hosted version includes the synthetic dynamics model, vehicle and body controls, vulnerable/protected receiver exercise, CAN/CAN-FD analyzer, DBC workbench and worksheet downloads. STM32/Unicorn firmware rehosting is a desktop or local-only feature because native firmware emulation cannot run inside a standard Cloudflare Worker.
 
+The custom hostname is designed to sit behind Cloudflare Access using the plain **Google** identity provider, with an **External** Google OAuth audience so any Google account can sign in. The direct `workers.dev` hostname and preview URLs are disabled, and separate Worker rate limits protect simulation polling and control actions. Keep the Google OAuth client secret only in Google Cloud and Cloudflare Zero Trust; never add it to the repository or `wrangler.jsonc`.
+
+For administrators: use the Access team domain as the OAuth client's authorized JavaScript origin and `<team-domain>/cdn-cgi/access/callback` as its redirect URI. Add the Google identity provider in Cloudflare Zero Trust, test it, then create a self-hosted Access application for `ecu-studio.anir0y.in` with an Allow policy whose Include rule is that Google login method. After activation, verify a personal Gmail login and the app's **Sign out** link in a private browser window.
+
 ## Apple Silicon desktop app
 
 The packaged release is for Apple Silicon Macs (M1 or newer). It contains the interface, private local backend and reference firmware; Python and Node.js are not required to run the downloaded app.
