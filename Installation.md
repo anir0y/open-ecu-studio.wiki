@@ -1,10 +1,47 @@
 # Installation
 
-Use the browser app on macOS or Linux, or build the desktop app on an Apple Silicon Mac. Both run a software-only CAN network. The standard browser and desktop setups use the in-memory bus.
+Use the hosted classroom without installing anything, download the Apple Silicon desktop app, or run the source locally on macOS or Linux. Every option uses a software-only CAN network with synthetic identifiers.
+
+## Hosted classroom
+
+Open [ecu-studio.anir0y.in](https://ecu-studio.anir0y.in) in a current desktop browser. Wait for **Lab connected**, then follow the [first-run walkthrough](https://github.com/anir0y/open-ecu-studio/wiki/Usage#first-run).
+
+The hosted version includes the synthetic dynamics model, vehicle and body controls, vulnerable/protected receiver exercise, CAN/CAN-FD analyzer, DBC workbench and worksheet downloads. STM32/Unicorn firmware rehosting is a desktop or local-only feature because native firmware emulation cannot run inside a standard Cloudflare Worker.
+
+## Apple Silicon desktop app
+
+The packaged release is for Apple Silicon Macs (M1 or newer). It contains the interface, private local backend and reference firmware; Python and Node.js are not required to run the downloaded app.
+
+### Install from the DMG
+
+1. Download [Open-ECU-Studio-0.4.1-arm64.dmg](https://github.com/anir0y/open-ecu-studio/releases/download/v0.4.1/Open-ECU-Studio-0.4.1-arm64.dmg).
+2. Open the downloaded disk image.
+3. Drag **Open ECU Studio** onto the **Applications** shortcut.
+4. Eject the **Open ECU Studio 0.4.1** disk image.
+5. Open **Applications**, then launch **Open ECU Studio**.
+
+### Install the app ZIP
+
+Download [Open-ECU-Studio-0.4.1-macOS-arm64.zip](https://github.com/anir0y/open-ecu-studio/releases/download/v0.4.1/Open-ECU-Studio-0.4.1-macOS-arm64.zip), open it, and move `Open ECU Studio.app` into Applications. The ZIP preserves the macOS resource metadata and ad-hoc signature.
+
+### First launch and Gatekeeper
+
+The v0.4.1 app is fully ad-hoc signed, but it is not Apple Developer ID signed or notarized. macOS may identify it as an unknown developer after download.
+
+1. In Finder, Control-click **Open ECU Studio** and select **Open**.
+2. If macOS still blocks it, open **System Settings → Privacy & Security**.
+3. Find the Open ECU Studio message and select **Open Anyway**.
+4. Confirm **Open** when macOS asks again.
+
+Do not disable Gatekeeper globally. The release page publishes SHA-256 checksums for both files. [Review the release and checksums](https://github.com/anir0y/open-ecu-studio/releases/tag/v0.4.1)
+
+When the app starts, it launches a private backend on `127.0.0.1` and opens the classroom. It uses Screen 2 when a second display is connected and the primary display otherwise. Continue with [First run](https://github.com/anir0y/open-ecu-studio/wiki/Usage#first-run).
+
+## Run from source
 
 Clone this repository using GitHub’s **Code** button and open a terminal in the directory containing `pyproject.toml`. Run the commands below from that directory.
 
-## Browser app
+### Local browser app
 
 Install Python 3.11 or later, Node.js 22.12 or later in the 22.x line, and pnpm 12. The development Mac used Python 3.14.8, Node.js 22.22.2 and pnpm 12.15.0.
 
@@ -30,7 +67,7 @@ make -C firmware/reference_ecu
 
 The browser and desktop apps run this image in Unicorn when using the in-memory bus. Run the firmware build before packaging a desktop app or Docker image from a checkout without the ELF.
 
-## Apple Silicon desktop app
+### Build the Apple Silicon desktop package
 
 After installing the tools above and running `pnpm --dir ui install --frozen-lockfile`, build and open the app.
 
@@ -39,7 +76,7 @@ pnpm --dir ui desktop:package
 open "outputs/desktop/mac-arm64/Open ECU Studio.app"
 ```
 
-The package includes the frontend, Python backend and reference image. Launching the app starts its own local server. It opens on the second display when one is connected and uses the primary display otherwise. Choose **Detach controls** for the two-window layout.
+The command creates `outputs/desktop/Open-ECU-Studio-0.4.1-arm64.dmg` and the unpacked app under `outputs/desktop/mac-arm64/`. The local build is ad-hoc signed unless a valid Apple Developer identity and notarization credentials are configured.
 
 ## Docker command-line demo
 

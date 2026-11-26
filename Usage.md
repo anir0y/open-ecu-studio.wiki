@@ -2,6 +2,20 @@
 
 Start with the **Dynamics model** to drive the car and see how a change at the controls appears in a CAN frame. Use the **STM32 reference ECU** for a second experiment in which the firmware produces a repeating wheel-slip event. Both run on the software lab's virtual bus.
 
+## First run
+
+These steps work in the downloaded desktop app and the [hosted classroom](https://ecu-studio.anir0y.in).
+
+1. Wait for the header to show **Lab connected**.
+2. Keep **Dynamics model** selected and choose **Start simulation**.
+3. Choose **Cruise**. The vehicle speed and frame counter should begin rising.
+4. Move **Steering command**, then choose **Center steering**. The command and measured angle should return to 0°.
+5. Select **Left**, **Right** or **Hazards** under Indicators and confirm the vehicle lamps and body packet change together.
+6. Scroll to **Network analyzer**. New `0x181`, `0x182`, `0x183`, `0x280` and `0x510` frames should appear.
+7. Choose **Stop simulation** when the exercise is complete. The captured trace remains available for export.
+
+On desktop, choose **Detach controls** to keep the car on the main display and move the controls into a smaller window. The app opens the main window on Screen 2 when one is connected.
+
 ## Drive and read the steering angle
 
 1. Wait for **Lab connected**. In **Drive lab**, select **Dynamics model**, choose **Start simulation**, then **Cruise**. Watch the speed readout beside the car.
@@ -29,7 +43,17 @@ Select **Inspect** below the `0x361` body status packet to open that observation
 4. Read the three packet cards side by side. `0x181` contains the four wheel speeds, `0x182` contains brake pressure, and `0x280` reports ESC intervention. Compare each card's frame number and time offset from slip. If a report was missing, the worksheet marks it as missing.
 5. Choose **Download event worksheet (CSV)** before **Return to live** or **Arm for next slip**. To capture another onset, choose **Cruise**, wait for the wheel speeds to recover, arm the capture, then choose **Split grip** again.
 
-For a firmware-led run, choose **Stop simulation**, select **STM32 reference ECU**, arm the capture, then choose **Start simulation**. Watch for the firmware's rear-left wheel to drop from 40 to 30 km/h and brake pressure to reach 60 bar. In **Diagnostics**, choose **Software version** to see the request and response bytes. Stop the run before switching back to the dynamics model.
+For a firmware-led run in the downloaded desktop or local browser app, choose **Stop simulation**, select **STM32 reference ECU**, arm the capture, then choose **Start simulation**. Watch for the firmware's rear-left wheel to drop from 40 to 30 km/h and brake pressure to reach 60 bar. In **Diagnostics**, choose **Software version** to see the request and response bytes. Stop the run before switching back to the dynamics model. The hosted Cloudflare classroom labels firmware mode **Desktop and local app only**.
+
+## Import or build a DBC definition
+
+1. Open **DBC workbench** and choose **Load teaching example**, **Import DBC file**, or **Build a message visually**.
+2. For the visual builder, enter a standard CAN identifier, message name and payload length. Add each signal and place it at a start byte.
+3. Change a physical value and compare it with the encoded packet bytes.
+4. Choose **Inspect in classroom** to highlight the same signal in **Packet classroom**.
+5. Download the worksheet or refresh the app to confirm the validated definition returns from browser storage.
+
+The bounded teaching subset supports standard 11-bit identifiers, 1–8 byte Classical CAN messages, and byte-aligned 8–32 bit integers in Intel or Motorola byte order. It rejects overlapping signals, extended identifiers, multiplexing and unsupported CAN-FD DBC definitions instead of partially decoding them.
 
 ## Use a separate controls window
 
@@ -41,4 +65,4 @@ The desktop app opens on Screen 2 when a second display is connected. **Show con
 
 Use **Export JSON trace** in **Network analyzer** for the backend's most recent 3,000 frames. Stopping the simulation retains that trace. Download it before closing the backend, and use the event worksheet to keep a particular wheel-slip observation.
 
-The receiver exercise can be resumed after a refresh in the same browser profile at the same address. On desktop, reopen the same app profile. **Reset exercise** starts a fresh receiver worksheet. If the header shows **Reconnecting**, wait for **Lab connected** before sending another control change. In the web version, check that the local studio server is still running if that message persists.
+The receiver exercise can be resumed after a refresh in the same browser profile at the same address. On desktop, reopen the same app profile. **Reset exercise** starts a fresh receiver worksheet. If the header shows **Reconnecting**, wait for **Lab connected** before sending another control change. In the local web version, check that the studio server is still running if that message persists.
